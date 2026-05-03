@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 関西株アシスト
 
-## Getting Started
+株初心者向けの学習・管理アプリです。ウォッチリスト、ポートフォリオ管理、株式シミュレーション、用語学習・クイズ機能を備えています。
 
-First, run the development server:
+## 必要な環境
+
+- Node.js 18 以上
+- npm
+
+## セットアップ
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# リポジトリをクローン
+git clone <リポジトリURL>
+cd invest/app
+
+# 依存パッケージをインストール
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 起動方法
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# 開発サーバーを起動
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+ブラウザで http://localhost:3000 を開いてください。
 
-## Learn More
+## 本番ビルド
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 主な機能
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| 機能 | 説明 |
+|------|------|
+| ダッシュボード | ウォッチリスト銘柄の株価・チャートを一覧表示 |
+| ウォッチリスト | 気になる銘柄を登録・管理 |
+| ポートフォリオ | 保有株の評価額・損益を管理 |
+| シミュレーション（株式） | 過去に買っていたら今いくら？を計算 |
+| シミュレーション（つみたて） | 積立投資の将来シミュレーション |
+| 用語集 | 株式投資の基本用語を学習 |
+| クイズ | 用語の理解度をテスト |
 
-## Deploy on Vercel
+## 技術スタック
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Recharts（チャート描画）
+- Lucide React（アイコン）
+- Yahoo Finance API（株価データ取得）
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 注意事項
+
+- 株価データは Yahoo Finance API から取得しています。個人利用の範囲でご使用ください。
+- 米国株の価格は自動的に現在のドル円レートで円換算して表示されます。
+- データはブラウザの localStorage に保存されます。ブラウザのデータを消去すると登録情報も消えます。
